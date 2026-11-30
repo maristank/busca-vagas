@@ -45,7 +45,8 @@
         #lembretes { position: fixed; right: 16px; bottom: 16px; width: min(360px, calc(100vw - 32px)); z-index: 10; }
         .lembrete { background: #fff; border: 2px solid var(--azul); border-radius: 12px; padding: 12px 14px; margin-top: 8px; box-shadow: 0 6px 20px rgba(30, 64, 175, .18); }
         .lembrete strong { display: block; }
-        .lembrete button { margin-top: 8px; padding: 6px 12px; font-size: .85rem; }
+        .lembrete button, .lembrete .botao { margin-top: 8px; padding: 6px 12px; font-size: .85rem; }
+
     </style>
 </head>
 <body>
