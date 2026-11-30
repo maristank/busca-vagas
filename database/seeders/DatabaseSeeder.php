@@ -21,7 +21,8 @@ class DatabaseSeeder extends Seeder
             ['empresa' => 'Gama Eletrônica', 'cargo' => 'Estágio em Manutenção', 'salario' => 1200, 'horario' => '20 h semanais', 'localizacao' => 'João Monlevade, MG', 'origem' => 'Grupo de WhatsApp', 'etapas' => [Etapa::Inscrito], 'compromisso' => null],
             ['empresa' => 'Delta Sistemas', 'cargo' => 'Estágio em Sistemas Embarcados', 'salario' => null, 'horario' => 'A combinar', 'localizacao' => 'Remoto', 'origem' => 'Indeed', 'etapas' => [Etapa::Inscrito], 'compromisso' => null],
             ['empresa' => 'Ômega Indústria', 'cargo' => 'Estágio em Projetos Elétricos', 'salario' => 1400, 'horario' => '30 h semanais', 'localizacao' => 'Itabirito, MG', 'origem' => 'LinkedIn', 'etapas' => [Etapa::Inscrito, Etapa::Teste, Etapa::Recusado], 'compromisso' => null],
-        ];
+            ['empresa' => 'Sigma Eletrotécnica', 'cargo' => 'Estágio em Instalações Elétricas', 'salario' => 1350, 'horario' => '25 h semanais', 'localizacao' => 'Mariana, MG', 'origem' => 'Site da empresa', 'etapas' => [Etapa::Inscrito, Etapa::Teste], 'compromisso' => [TipoCompromisso::Teste, '+3 days 09:00', 'Prova técnica de circuitos']],
+	];
 
         foreach ($vagas as $i => $dados) {
             $vaga = Vaga::create([
