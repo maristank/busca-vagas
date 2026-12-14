@@ -52,5 +52,9 @@ class DatabaseSeeder extends Seeder
                 $candidatura->agendar($tipo, now()->modify($quando), $obs);
             }
         }
+
+        // Vagas salvas sem candidatura (UC01, extensão 5a), para testar o registro posterior.
+        Vaga::create(['empresa' => 'Zeta Robótica', 'cargo' => 'Estágio em Automação Industrial', 'salario' => 1600, 'horario' => '30 h semanais', 'localizacao' => 'Contagem, MG', 'origem' => 'LinkedIn', 'link' => 'https://exemplo.com/vagas/7', 'prazo_inscricao' => now()->addDays(6)]);
+        Vaga::create(['empresa' => 'Theta Solar', 'cargo' => 'Estágio em Energia Fotovoltaica', 'salario' => null, 'horario' => '20 h semanais', 'localizacao' => 'Remoto', 'origem' => 'Indicação', 'link' => null, 'prazo_inscricao' => now()->addDays(15)]);
     }
 }

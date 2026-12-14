@@ -120,4 +120,24 @@ class AcompanharCandidaturaTest extends TestCase
         $this->getJson('/lembretes/pendentes')->assertOk()->assertExactJson([]);
         $this->assertSame(0, Lembrete::where('exibido', false)->count());
     }
+
+    public function test_2a_sem_processos_oferece_registrar_candidatura(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Nenhum processo em aberto')
+            ->assertSee(route('vagas.create'), false);
+    }
+
+    public function test_9b_lembrete_com_sistema_fechado_aparece_atrasado(): void
+    {
+        $c = $this->candidatura('Alfa');
+        $c->agendar(\App\Enums\TipoCompromisso::Teste, now()->addMinutes(61));
+
+        // O sistema ficou fechado: a consulta só acontece 30 min depois do horário do lembrete.
+        $this->travel(31)->minutes();
+
+        $lista = $this->getJson('/lembretes/pendentes')->assertOk()->json();
+        $this->assertCount(1, $lista);
+        $this->assertTrue($lista[0]['atrasado']);
+    }
 }

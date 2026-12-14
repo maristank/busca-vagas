@@ -1,0 +1,105 @@
+SISTEMA: BuscaVagas - organizador pessoal de candidaturas a vagas de estagio e emprego
+CLIENTE: Andre Luiz de Lima Filho, estudante da UFOP
+EQUIPE: Barbara Dayrell Haum, Maria Antonia Stankowich, Larissa Rodrigues de Souza
+DISCIPLINA: CSI485 -- Engenharia de Software I -- 2026/2
+
+-- ACESSO E INSTALACAO --
+Repositorio: https://github.com/maristank/busca-vagas | Versao avaliada: tag mvp
+Acesso ao MVP: roda localmente, em http://localhost:8000, seguindo o passo a passo abaixo.
+
+Requisitos de software e hardware:
+- PHP 8.2 ou superior, com as extensoes pdo_sqlite, sqlite3, mbstring, openssl e fileinfo
+  (todas vem ativas no Laragon e no XAMPP).
+- Composer 2 (https://getcomposer.org).
+- Git, para clonar o repositorio.
+- Navegador atual (Chrome, Edge ou Firefox). Nao precisa de servidor de banco: o banco e
+  um arquivo SQLite criado pelo proprio passo a passo.
+- Qualquer computador que rode o PHP; nao ha exigencia especial de hardware.
+
+Passo a passo (num terminal, a partir da pasta onde quer o projeto):
+1. git clone https://github.com/maristank/busca-vagas.git
+2. cd busca-vagas
+3. git checkout mvp
+4. composer install
+5. Copie o arquivo de configuracao:
+     Windows (PowerShell):  copy .env.example .env
+     Linux ou macOS:        cp .env.example .env
+6. php artisan key:generate
+7. php -r "touch('database/database.sqlite');"
+   (cria o arquivo vazio do banco SQLite; funciona igual no Windows, Linux e macOS)
+8. php artisan migrate --seed
+   (cria as tabelas e carrega os dados ficticios)
+9. php artisan serve
+10. Abra http://localhost:8000 no navegador.
+
+Para voltar aos dados iniciais a qualquer momento: php artisan migrate:fresh --seed
+Testes automaticos (19 testes dos dois casos de uso): php artisan test
+
+-- COMO TESTAR --
+Casos de uso implementados:
+- UC01 -- Registrar candidatura (fluxo normal e extensoes 4a, 4b, 5a e 6a)
+- UC02 -- Acompanhar candidatura (fluxo normal e extensoes 2a, 6a, 7a, 8a, 9a e 9b)
+
+Roteiro sugerido para o avaliador:
+
+UC01 -- Registrar candidatura
+1. No menu superior, clique em "Nova vaga".
+2. Preencha empresa e cargo (os demais campos sao opcionais), marque "Ja enviei minha
+   candidatura para esta vaga", deixe a data de envio de hoje e clique em "Salvar".
+   Resultado: a lista "Processos" mostra a nova candidatura com a etapa "Inscrito".
+3. Extensao 4a: em "Nova vaga", deixe empresa ou cargo em branco e salve.
+   Resultado: nada e salvo e o campo vazio fica marcado com a mensagem de erro.
+4. Extensao 4b: informe um prazo de inscricao anterior a hoje e salve.
+   Resultado: o sistema recusa e indica o campo "Prazo de inscricao".
+5. Extensao 5a: cadastre uma vaga SEM marcar "Ja enviei minha candidatura".
+   Resultado: a vaga aparece em "Vagas" com o botao "Registrar candidatura" e nao aparece
+   em "Processos". Clique em "Registrar candidatura": a candidatura e criada como "Inscrito".
+6. Extensao 6a: a regra impede duas candidaturas para a mesma vaga. Na tela "Vagas", uma
+   vaga com candidatura mostra a etapa em vez do botao. O bloqueio no servidor e coberto
+   pelo teste automatico test_6a_segunda_candidatura_para_mesma_vaga_e_bloqueada.
+
+UC02 -- Acompanhar candidatura
+1. Abra "Processos": a lista mostra empresa, cargo, etapa e proximo compromisso, ordenada
+   pelo compromisso mais proximo.
+2. Clique em uma candidatura (por exemplo, Gama Eletronica). A tela mostra os dados da vaga,
+   a etapa atual, os compromissos e o historico de etapas.
+3. Em "Atualizar etapa", escolha "Teste" e clique em "Salvar etapa". Resultado: a etapa muda
+   e o historico ganha uma linha com a data.
+4. Em "Agendar teste ou entrevista", escolha "Entrevista", uma data futura e salve.
+   Resultado: o compromisso aparece na lista e a etapa muda para "Entrevista" (extensao 8a).
+5. Extensao 7a: tente agendar com data no passado. Resultado: o sistema recusa e avisa.
+6. Extensao 6a: mude a etapa para "Aprovado", "Recusado" ou "Desisti". Resultado: o sistema
+   volta para "Processos" e a candidatura sai da lista.
+7. Lembretes (passo 9): agende um compromisso para daqui a 61 minutos e deixe a pagina
+   aberta por cerca de 2 minutos. Aparece o aviso no canto da tela e, se voce clicou em
+   "Ativar notificacoes" e permitiu, tambem a notificacao do navegador.
+   - Extensao 9a: com as notificacoes bloqueadas, aparece so o aviso interno.
+   - Extensao 9b: feche a pagina antes do horario do lembrete e abra de novo alguns minutos
+     depois; o aviso aparece marcado como "lembrete atrasado".
+8. Extensao 2a: com todos os processos encerrados (passo 6 em cada um, ou banco vazio com
+   "php artisan migrate:fresh"), a tela "Processos" avisa que nao ha processo em aberto e
+   oferece o botao "Registrar candidatura".
+
+Dados ficticios disponiveis (php artisan migrate --seed):
+- 8 vagas de empresas inventadas, com links em exemplo.com.
+- 6 candidaturas: Alfa Energia (Teste, com teste agendado), Beta Automacao (Entrevista,
+  com entrevista agendada), Gama Eletronica e Delta Sistemas (Inscrito), Sigma Eletrotecnica
+  (Teste, com prova agendada) e Omega Industria (Recusado, fora da lista de processos).
+- 2 vagas sem candidatura, para testar o registro posterior: Zeta Robotica e Theta Solar.
+- Nao ha login: o MVP e de uso pessoal, sem autenticacao (permitido pelos criterios do MVP).
+- Nenhum dado pessoal real e guardado.
+
+-- LIMITACOES CONHECIDAS --
+- Nao e possivel editar nem excluir vagas, candidaturas ou compromissos pela interface;
+  para recomecar, use "php artisan migrate:fresh --seed".
+- Os lembretes so aparecem com o sistema aberto no navegador; com ele fechado, aparecem na
+  proxima abertura, marcados como atrasados. Lembrete por e-mail ficou fora do MVP (M04).
+- Fora do escopo do MVP: filtrar candidaturas, destacar processos parados, anexar print da
+  vaga, lembrete de prazo de inscricao, registro de retornos das empresas e versao do
+  curriculo (M02). Busca e inscricao automaticas foram retiradas na mudanca M01.
+- Sem usuarios nem login; cada instalacao guarda os dados de uma pessoa so.
+
+-- CONTATO --
+Barbara Dayrell Haum: [e-mail]
+Maria Antonia Stankowich: [e-mail]
+Larissa Rodrigues de Souza: [e-mail]

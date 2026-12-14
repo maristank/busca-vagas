@@ -28,7 +28,8 @@
         {{-- Extensão 2a --}}
         <div class="cartao">
             <strong>Nenhum processo em aberto.</strong>
-            <p class="muted">Registre uma candidatura para começar a acompanhar (UC01, previsto para a Etapa 4).</p>
+            <p class="muted">Registre uma candidatura para começar a acompanhar.</p>
+            <a class="botao" href="{{ route('vagas.create') }}">Registrar candidatura</a>
         </div>
     @endforelse
 @endsection

@@ -56,6 +56,26 @@ class Candidatura extends Model
         return $this->compromissos->first(fn (Compromisso $c) => $c->data_hora->isFuture());
     }
 
+    /** UC01, passo 6: cria a candidatura com a etapa "Inscrito" e o primeiro registro do histórico (RF02). */
+    public static function registrar(Vaga $vaga, Carbon $dataEnvio): self
+    {
+        return DB::transaction(function () use ($vaga, $dataEnvio) {
+            $candidatura = self::create([
+                'vaga_id' => $vaga->id,
+                'data_envio' => $dataEnvio,
+                'etapa_atual' => Etapa::Inscrito,
+            ]);
+
+            // A data do histórico é o dia do envio, com a hora em que foi registrado.
+            $candidatura->mudancas()->create([
+                'etapa' => Etapa::Inscrito,
+                'data' => $dataEnvio->copy()->setTimeFrom(now()),
+            ]);
+
+            return $candidatura;
+        });
+    }
+
     /** UC02, passos 5 e 6: registra a nova etapa com a data da mudança (RF03, RF11). */
     public function atualizarEtapa(Etapa $etapa): void
     {

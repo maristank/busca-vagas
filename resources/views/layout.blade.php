@@ -46,6 +46,16 @@
         .lembrete { background: #fff; border: 2px solid var(--azul); border-radius: 12px; padding: 12px 14px; margin-top: 8px; box-shadow: 0 6px 20px rgba(30, 64, 175, .18); }
         .lembrete strong { display: block; }
         .lembrete button, .lembrete .botao { margin-top: 8px; padding: 6px 12px; font-size: .85rem; }
+        nav.menu { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+        nav.menu a { font-size: .95rem; font-weight: 600; padding: 6px 10px; border-radius: 8px; }
+        nav.menu a:hover, nav.menu a.ativo { background: var(--azul-escuro); }
+        input.invalido { border-color: var(--perigo); background: #fef2f2; }
+        .msg-erro { color: var(--perigo); font-size: .85rem; margin-top: 4px; }
+        label.check { display: flex; align-items: center; gap: 8px; margin: 0; cursor: pointer; }
+        label.check input { width: auto; }
+        .form-linha { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .form-linha input { width: auto; }
+        .form-linha button { margin-top: 0; }
 
     </style>
 </head>
@@ -53,7 +63,12 @@
 <header>
     <div class="barra">
         <a href="{{ route('candidaturas.index') }}">BuscaVagas</a>
-        <button type="button" id="ativar-notificacoes" class="botao-claro" hidden>Ativar notificações</button>
+        <nav class="menu">
+            <a href="{{ route('candidaturas.index') }}" @class(['ativo' => request()->routeIs('candidaturas.*')])>Processos</a>
+            <a href="{{ route('vagas.index') }}" @class(['ativo' => request()->routeIs('vagas.index')])>Vagas</a>
+            <a href="{{ route('vagas.create') }}" @class(['ativo' => request()->routeIs('vagas.create')])>Nova vaga</a>
+            <button type="button" id="ativar-notificacoes" class="botao-claro" hidden>Ativar notificações</button>
+        </nav>
     </div>
 </header>
 <main>

@@ -5,6 +5,15 @@ Organizador pessoal de candidaturas a vagas de estágio e emprego: registre vaga
 Projeto da disciplina CSI485 — Engenharia de Software I (UFOP/ICEA, 2026/2).
 Grupo: Bárbara Dayrell Haum, Maria Antônia Stankowich e Larissa Rodrigues de Souza.
 
+## MVP (tag `mvp`, Etapa 4)
+
+O MVP tem os dois casos de uso combinados com o cliente, com o fluxo normal e as extensões:
+
+- **UC01 — Registrar candidatura**: cadastro de vaga (empresa e cargo obrigatórios, prazo de inscrição não pode estar no passado), com ou sem candidatura; candidatura registrada depois, pela tela Vagas; uma única candidatura por vaga.
+- **UC02 — Acompanhar candidatura**: descrito abaixo, com as extensões 2a, 6a, 7a, 8a, 9a e 9b.
+
+O roteiro para o avaliador está no [LEIAME.txt](LEIAME.txt).
+
 ## Incremento 1 (tag `incremento-1`)
 
 Fluxo normal do caso de uso principal, **UC02 — Acompanhar candidatura**:
@@ -15,7 +24,7 @@ Fluxo normal do caso de uso principal, **UC02 — Acompanhar candidatura**:
 4. Agendamento de teste ou entrevista, com lembretes 24 h e 1 h antes.
 5. Lembretes mostrados como aviso dentro do sistema e como notificação do navegador.
 
-Os dados são fictícios e vêm do seeder. O cadastro de vagas (UC01) fica para a Etapa 4.
+Os dados são fictícios e vêm do seeder.
 
 ## Como executar
 
@@ -27,6 +36,7 @@ cd busca-vagas
 composer install
 cp .env.example .env
 php artisan key:generate
+php -r "touch('database/database.sqlite');"
 php artisan migrate --seed
 php artisan serve
 ```
@@ -43,7 +53,7 @@ Para voltar aos dados iniciais: `php artisan migrate:fresh --seed`.
 php artisan test
 ```
 
-Os testes em `tests/Feature/AcompanharCandidaturaTest.php` cobrem o fluxo do UC02.
+Os testes em `tests/Feature/RegistrarCandidaturaTest.php` (UC01) e `tests/Feature/AcompanharCandidaturaTest.php` (UC02) cobrem o fluxo normal e as extensões.
 
 ## Tecnologia
 
