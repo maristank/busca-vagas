@@ -41,6 +41,23 @@ class AcompanharCandidaturaTest extends TestCase
         $this->get('/')->assertSeeInOrder(['Perto', 'Longe', 'Sem compromisso']);
     }
 
+    public function test_sem_compromisso_ordena_pelo_envio_mais_recente(): void
+    {
+        $antiga = $this->candidatura('Antiga');
+        $antiga->update(['data_envio' => now()->subDays(10)]);
+        $this->candidatura('Recente');
+
+        $this->get('/')->assertSeeInOrder(['Recente', 'Antiga']);
+    }
+
+    public function test_lembrete_mostra_a_observacao(): void
+    {
+        $this->candidatura('Alfa')->agendar(\App\Enums\TipoCompromisso::Teste, now()->addMinutes(61), 'Link no e-mail');
+        $this->travel(90)->seconds();
+
+        $this->assertSame('Link no e-mail', $this->getJson('/lembretes/pendentes')->json('0.observacao'));
+    }
+
     public function test_atualizar_etapa_registra_historico(): void
     {
         $c = $this->candidatura('Alfa');

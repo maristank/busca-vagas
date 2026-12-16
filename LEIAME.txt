@@ -33,7 +33,7 @@ Passo a passo (num terminal, a partir da pasta onde quer o projeto):
 10. Abra http://localhost:8000 no navegador.
 
 Para voltar aos dados iniciais a qualquer momento: php artisan migrate:fresh --seed
-Testes automaticos (19 testes dos dois casos de uso): php artisan test
+Testes automaticos (21 testes dos dois casos de uso): php artisan test
 
 -- COMO TESTAR --
 Casos de uso implementados:

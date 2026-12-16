@@ -28,6 +28,7 @@ class LembreteController extends Controller
                 'tipo' => $compromisso->tipo->value,
                 'data_hora' => $compromisso->data_hora->format('d/m/Y \à\s H:i'),
                 'antecedencia' => $l->antecedencia,
+                'observacao' => $compromisso->observacao, // RF06.2
                 // Extensão 9b: o sistema estava fechado no horário do lembrete.
                 'atrasado' => $l->momento->lt(now()->subMinutes(2)),
                 'url' => route('candidaturas.show', $compromisso->candidatura_id),

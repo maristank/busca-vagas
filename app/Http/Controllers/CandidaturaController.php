@@ -22,7 +22,12 @@ class CandidaturaController extends Controller
         $candidaturas = Candidatura::abertas()
             ->with(['vaga', 'compromissos'])
             ->get()
-            ->sortBy(fn (Candidatura $c) => $c->proximoCompromisso()?->data_hora->timestamp ?? PHP_INT_MAX)
+            // RF04.3: compromisso mais próximo primeiro; sem compromisso, envio mais recente primeiro.
+            ->sortBy([
+                fn (Candidatura $a, Candidatura $b) => ($a->proximoCompromisso()?->data_hora->timestamp ?? PHP_INT_MAX)
+                    <=> ($b->proximoCompromisso()?->data_hora->timestamp ?? PHP_INT_MAX),
+                fn (Candidatura $a, Candidatura $b) => [$b->data_envio->timestamp, $b->id] <=> [$a->data_envio->timestamp, $a->id],
+            ])
             ->values();
 
         return view('candidaturas.index', ['candidaturas' => $candidaturas]);

@@ -101,7 +101,7 @@
 
         function mostrar(l) {
             const titulo = `${l.tipo} em ${l.empresa}` + (l.atrasado ? ' (lembrete atrasado)' : '');
-            const texto = `${l.cargo} · ${l.data_hora} · lembrete de ${l.antecedencia} antes`;
+            const texto = `${l.cargo} · ${l.data_hora} · lembrete de ${l.antecedencia} antes` + (l.observacao ? ` · ${l.observacao}` : '');
 
             const div = document.createElement('div');
             div.className = 'lembrete';
